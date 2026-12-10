@@ -45,8 +45,6 @@ export default function Quote() {
 
   return (
     <section id="orcamento" className="relative overflow-hidden bg-accent py-24 text-ink lg:py-32">
-      {/* Traço gráfico discreto em diagonal, inspirado no logotipo */}
-      <div aria-hidden className="pointer-events-none absolute -top-1/2 -right-40 h-[200%] w-[38rem] rotate-[18deg] bg-black/[0.04]" />
       <div className="container-x relative grid gap-14 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6">
           <p className="eyebrow reveal flex items-center gap-3 text-ink/70">
