@@ -1,3 +1,4 @@
+import { Ph } from './Placeholder'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services, type Service } from '../data/site'
 import { delay } from '../lib/delay'
@@ -21,7 +22,7 @@ function ServiceCard({ s, i }: { s: Service; i: number }) {
       style={delay((i % 4) * 70)}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-carbon">
-        <img
+        <Ph
           src={src}
           srcSet={srcSet}
           sizes="(min-width: 1280px) 22vw, (min-width: 640px) 46vw, 92vw"

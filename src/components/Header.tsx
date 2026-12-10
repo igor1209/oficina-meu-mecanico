@@ -1,3 +1,4 @@
+import { Ph } from './Placeholder'
 import { useEffect, useRef, useState } from 'react'
 import { Clock, MapPin, Menu, Phone, X } from 'lucide-react'
 import { contact, nav } from '../data/site'
@@ -6,7 +7,7 @@ import { InstagramIcon, WhatsAppIcon } from './BrandIcons'
 
 export function Logo({ className = 'h-10' }: { className?: string }) {
   return (
-    <img
+    <Ph
       src="img/logo.webp"
       alt="Oficina Meu Mecânico – especializada em diesel"
       width={600}

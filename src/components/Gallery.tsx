@@ -1,3 +1,4 @@
+import { Ph } from './Placeholder'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { contact, gallery, type Photo } from '../data/site'
@@ -85,7 +86,7 @@ export default function Gallery() {
                 className="group relative block w-full overflow-hidden bg-ink"
                 aria-label={`Ampliar foto: ${p.alt}`}
               >
-                <img
+                <Ph
                   src={`img/${p.src}-sm.webp`}
                   alt={p.alt}
                   width={p.w}
@@ -135,7 +136,7 @@ export default function Gallery() {
               </button>
             </div>
             <figure className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20" onClick={(e) => e.target === e.currentTarget && close()}>
-              <img
+              <Ph
                 key={current.src}
                 src={`img/${current.src}.webp`}
                 alt={current.alt}

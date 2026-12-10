@@ -1,3 +1,4 @@
+import { Ph } from './Placeholder'
 import { ArrowRight } from 'lucide-react'
 import { delay } from '../lib/delay'
 import { waLink } from '../lib/whatsapp'
@@ -53,7 +54,7 @@ export default function Structure() {
         <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px] lg:auto-rows-[250px] lg:grid-cols-4 lg:gap-4">
           {tiles.map((t, i) => (
             <figure key={t.src} className={`reveal group relative overflow-hidden bg-ink ${t.cls}`} style={delay((i % 4) * 60)}>
-              <img
+              <Ph
                 src={`img/${t.src}.webp`}
                 srcSet={`img/${t.src}-sm.webp 640w, /img/${t.src}.webp 1400w`}
                 sizes="(min-width: 1024px) 45vw, 92vw"
@@ -72,7 +73,7 @@ export default function Structure() {
         {/* Peças e fluidos — sem catálogo: apenas o que há evidência pública */}
         <div id="pecas" className="reveal mt-20 grid overflow-hidden bg-ink text-white lg:mt-28 lg:grid-cols-2">
           <div className="relative min-h-64 lg:min-h-full">
-            <img
+            <Ph
               src="img/r-balcao-estoque.webp"
               srcSet="img/r-balcao-estoque-sm.webp 640w, /img/r-balcao-estoque.webp 1280w"
               sizes="(min-width: 1024px) 50vw, 100vw"

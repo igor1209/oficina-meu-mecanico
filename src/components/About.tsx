@@ -1,3 +1,4 @@
+import { Ph } from './Placeholder'
 import { ClipboardCheck, Handshake, MessageSquareText, Truck } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { delay } from '../lib/delay'
@@ -57,7 +58,7 @@ export default function About() {
         {/* Fotos reais */}
         <div className="relative self-start lg:sticky lg:top-28 lg:col-span-5">
           <figure className="reveal relative aspect-[4/5] overflow-hidden bg-carbon">
-            <img
+            <Ph
               src="img/r-atendimento.webp"
               srcSet="img/r-atendimento-sm.webp 640w, /img/r-atendimento.webp 1272w"
               sizes="(min-width: 1024px) 38vw, 92vw"
@@ -72,7 +73,7 @@ export default function About() {
             className="reveal absolute -right-3 -bottom-10 hidden w-[46%] border-[6px] border-paper shadow-2xl shadow-black/25 sm:block lg:-right-10"
             style={delay(150)}
           >
-            <img
+            <Ph
               src="img/r-aperto-sm.webp"
               alt="Ana Paula cumprimenta um cliente em frente ao painel com o logotipo da oficina"
               width={640}
