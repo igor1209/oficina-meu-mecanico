@@ -56,7 +56,7 @@ export default function Structure() {
             <figure key={t.src} className={`reveal group relative overflow-hidden bg-ink ${t.cls}`} style={delay((i % 4) * 60)}>
               <Ph
                 src={`img/${t.src}.webp`}
-                srcSet={`img/${t.src}-sm.webp 640w, /img/${t.src}.webp 1400w`}
+                srcSet={`img/${t.src}-sm.webp 640w, img/${t.src}.webp 1400w`}
                 sizes="(min-width: 1024px) 45vw, 92vw"
                 alt={t.alt}
                 loading="lazy"
@@ -75,7 +75,7 @@ export default function Structure() {
           <div className="relative min-h-64 lg:min-h-full">
             <Ph
               src="img/r-balcao-estoque.webp"
-              srcSet="img/r-balcao-estoque-sm.webp 640w, /img/r-balcao-estoque.webp 1280w"
+              srcSet="img/r-balcao-estoque-sm.webp 640w, img/r-balcao-estoque.webp 1280w"
               sizes="(min-width: 1024px) 50vw, 100vw"
               alt="Prateleiras com óleos, lubrificantes e aditivos no balcão da oficina"
               loading="lazy"

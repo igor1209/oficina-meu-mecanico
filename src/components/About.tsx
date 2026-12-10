@@ -60,7 +60,7 @@ export default function About() {
           <figure className="reveal relative aspect-[4/5] overflow-hidden bg-carbon">
             <Ph
               src="img/r-atendimento.webp"
-              srcSet="img/r-atendimento-sm.webp 640w, /img/r-atendimento.webp 1272w"
+              srcSet="img/r-atendimento-sm.webp 640w, img/r-atendimento.webp 1272w"
               sizes="(min-width: 1024px) 38vw, 92vw"
               alt="Ana Paula Rodrigues, fundadora, atendendo um cliente na recepção da oficina"
               width={1272}

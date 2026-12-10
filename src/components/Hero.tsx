@@ -1,4 +1,3 @@
-import { Ph } from './Placeholder'
 import { ArrowRight, Star } from 'lucide-react'
 import { delay } from '../lib/delay'
 import { contact, services } from '../data/site'
@@ -15,7 +14,7 @@ const facts = [
 export default function Hero() {
   return (
     <section id="inicio" className="relative isolate flex min-h-[100svh] flex-col bg-ink">
-      <Ph
+      <img
         src="img/hero-1280.webp"
         srcSet="img/hero-768.webp 768w, img/hero-1280.webp 1280w, img/hero-2560.webp 2560w"
         sizes="100vw"

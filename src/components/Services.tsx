@@ -1,4 +1,3 @@
-import { Ph } from './Placeholder'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services, type Service } from '../data/site'
 import { delay } from '../lib/delay'
@@ -9,8 +8,8 @@ import { ServiceIcon } from './ServiceIcon'
 
 function img(s: Service) {
   return s.illustrative
-    ? { src: `img/${s.image}-1280.webp`, srcSet: `img/${s.image}-640.webp 640w, /img/${s.image}-1280.webp 1280w` }
-    : { src: `img/${s.image}.webp`, srcSet: `img/${s.image}-sm.webp 640w, /img/${s.image}.webp 1200w` }
+    ? { src: `img/${s.image}-1280.webp`, srcSet: `img/${s.image}-640.webp 640w, img/${s.image}-1280.webp 1280w` }
+    : { src: `img/${s.image}.webp`, srcSet: `img/${s.image}-sm.webp 640w, img/${s.image}.webp 1200w` }
 }
 
 function ServiceCard({ s, i }: { s: Service; i: number }) {
@@ -22,7 +21,7 @@ function ServiceCard({ s, i }: { s: Service; i: number }) {
       style={delay((i % 4) * 70)}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-carbon">
-        <Ph
+        <img
           src={src}
           srcSet={srcSet}
           sizes="(min-width: 1280px) 22vw, (min-width: 640px) 46vw, 92vw"
