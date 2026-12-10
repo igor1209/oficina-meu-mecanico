@@ -16,13 +16,16 @@ export function Ph({
   height?: number
   [key: string]: unknown
 }) {
-  const ratio = width && height ? { aspectRatio: `${width} / ${height}` } : {}
+  // Quem já tem altura definida pelo pai (size-full/h-full) não recebe aspect-ratio:
+  // no Safari do iOS a combinação alarga a coluna e corta o texto ao lado.
+  const fills = /\b(size-full|h-full)\b/.test(className)
+  const ratio = width && height && !fills ? { aspectRatio: `${width} / ${height}` } : {}
   return (
     <div
       role="img"
       aria-label={alt || 'Imagem'}
-      className={`relative grid place-items-center overflow-hidden bg-carbon ${className}`}
-      style={{ ...ratio, ...style, minHeight: ratio.aspectRatio ? undefined : 180 }}
+      className={`relative grid w-full min-w-0 max-w-full place-items-center overflow-hidden bg-carbon ${className}`}
+      style={{ ...ratio, ...style, minHeight: ratio.aspectRatio || fills ? undefined : 180 }}
     >
       <HelpCircle className="size-12 text-white/30" strokeWidth={1.25} aria-hidden />
     </div>
