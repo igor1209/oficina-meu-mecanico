@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0c;
+  --color-graphite: #141416;
+  --color-carbon: #1c1c1f;
+  --color-steel: #8b9099;
+  --color-mist: #c9ccd1;
+  --color-paper: #f3f2ee;
+  --color-accent: #f6c408;
+  --color-accent-deep: #d9a900;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-accent text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply font-display text-[0.8rem] font-semibold tracking-[0.22em] uppercase;
+  }
+  .display {
+    @apply font-display leading-[0.92] font-bold tracking-[-0.01em] uppercase;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-display text-[1.02rem] font-semibold tracking-[0.06em] uppercase transition-[background-color,color,border-color,transform] duration-200 ease-(--ease-out-quart) active:translate-y-px;
+  }
+  .btn-accent {
+    @apply bg-accent text-ink hover:bg-white;
+  }
+  .btn-ghost {
+    @apply border border-white/25 text-white hover:border-white hover:bg-white hover:text-ink;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-carbon;
+  }
+  .tag-illustrative {
+    @apply pointer-events-none absolute right-2 bottom-2 rounded-sm bg-black/55 px-1.5 py-0.5 text-[0.62rem] font-medium tracking-wide text-white/70 backdrop-blur-sm;
+  }
+}
+
+/* Revelação discreta ao rolar */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-quart),
+    transform 0.7s var(--ease-out-quart);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
