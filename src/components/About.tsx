@@ -53,7 +53,7 @@ const steps = [
 
 export default function About() {
   return (
-    <section id="sobre" className="bg-paper py-24 text-ink lg:py-36">
+    <section id="sobre" className="overflow-hidden bg-paper py-24 text-ink lg:py-36">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-12">
         {/* Fotos reais */}
         <div className="relative self-start lg:sticky lg:top-28 lg:col-span-5">
