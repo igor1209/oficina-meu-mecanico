@@ -5,15 +5,9 @@ import { waService } from '../lib/whatsapp'
 import { SectionHeading } from './About'
 import { WhatsAppIcon } from './BrandIcons'
 import { ServiceIcon } from './ServiceIcon'
-
-function img(s: Service) {
-  return s.illustrative
-    ? { src: `img/${s.image}-1280.webp`, srcSet: `img/${s.image}-640.webp 640w, img/${s.image}-1280.webp 1280w` }
-    : { src: `img/${s.image}.webp`, srcSet: `img/${s.image}-sm.webp 640w, img/${s.image}.webp 1200w` }
-}
+import { Ph } from './Placeholder'
 
 function ServiceCard({ s, i }: { s: Service; i: number }) {
-  const { src, srcSet } = img(s)
   return (
     <article
       id={`servico-${s.id}`}
@@ -21,15 +15,9 @@ function ServiceCard({ s, i }: { s: Service; i: number }) {
       style={delay((i % 4) * 70)}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-carbon">
-        <img
-          src={src}
-          srcSet={srcSet}
-          sizes="(min-width: 1280px) 22vw, (min-width: 640px) 46vw, 92vw"
-          alt={s.illustrative ? '' : `${s.title}: foto real da oficina`}
-          loading="lazy"
-          width={1280}
-          height={960}
-          className="size-full object-cover transition-transform duration-700 ease-(--ease-out-quart) group-hover:scale-[1.04]"
+        <Ph
+          alt={s.title}
+          className="size-full transition-transform duration-700 ease-(--ease-out-quart) group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-graphite/80 via-transparent to-transparent" />
         <span className="absolute top-4 left-4 grid size-11 place-items-center bg-ink/80 text-accent backdrop-blur-sm">
